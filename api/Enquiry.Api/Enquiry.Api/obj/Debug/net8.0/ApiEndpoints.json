@@ -1,0 +1,140 @@
+[
+  {
+    "ContainingType": "Enquiry.Api.Controllers.EnquiryMasterController",
+    "Method": "AddNewEnquiry",
+    "RelativePath": "api/EnquiryMaster/CreateNewEnquiry",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "obj",
+        "Type": "Enquiry.Api.Model.EnquiryModel",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Enquiry.Api.Model.EnquiryModel",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Enquiry.Api.Controllers.EnquiryMasterController",
+    "Method": "DeleteEnquiryById",
+    "RelativePath": "api/EnquiryMaster/DeleteEnquiryById",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Boolean",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Enquiry.Api.Controllers.EnquiryMasterController",
+    "Method": "GetAllEnquiries",
+    "RelativePath": "api/EnquiryMaster/GetAllEnquiry",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[Enquiry.Api.Model.EnquiryModel, Enquiry.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Enquiry.Api.Controllers.EnquiryMasterController",
+    "Method": "GetEnquiryStatus",
+    "RelativePath": "api/EnquiryMaster/GetAllStatus",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[Enquiry.Api.Model.EnquiryStatus, Enquiry.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Enquiry.Api.Controllers.EnquiryMasterController",
+    "Method": "GetAllTypes",
+    "RelativePath": "api/EnquiryMaster/GetAllTypes",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[Enquiry.Api.Model.EnquiryType, Enquiry.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Enquiry.Api.Controllers.EnquiryMasterController",
+    "Method": "Update",
+    "RelativePath": "api/EnquiryMaster/UpdateEnquiry",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "obj",
+        "Type": "Enquiry.Api.Model.EnquiryModel",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Enquiry.Api.Model.EnquiryModel",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  }
+]

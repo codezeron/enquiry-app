@@ -1,0 +1,120 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="form-container">
+
+        <div class="form-header">
+          <h2>New Enquiry</h2>
+          <p class="text-muted">Fields marked with <span class="required-dot">*</span> are required.</p>
+        </div>
+
+        <form action="/Enquiry/Create" method="post" class="needs-validation" novalidate>
+          <div class="row g-4">
+
+            <div class="col-md-6">
+              <label class="form-label">Enquiry Type <span class="required-dot">*</span></label>
+              <div class="dropdown">
+                <button class="form-select text-start w-100 modern-dropdown-btn" type="button" data-bs-toggle="dropdown"
+                  data-bs-auto-close="outside">
+                  {{ getSelectedName('type') }}
+                </button>
+
+                <ul class="dropdown-menu w-100 modern-dropdown-menu shadow-lg">
+                  <li class="px-3 py-2 sticky-top bg-white border-bottom">
+                    <div class="input-group input-group-sm">
+                      <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-search"></i></span>
+                      <input type="text" class="form-control border-start-0 ps-0 shadow-none"
+                        placeholder="Search options..." (input)="filterItems('type', $event)">
+                    </div>
+                  </li>
+
+                  <div class="options-container">
+                    <li *ngFor="let type of filteredTypes">
+                      <a class="dropdown-item" (click)="selectItem('type', type.id)">
+                        {{ type.name }}
+                      </a>
+                    </li>
+                    <li *ngIf="filteredTypes.length === 0" class="text-center py-3 text-muted small">
+                      No results found.
+                    </li>
+                  </div>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Current Status <span class="required-dot">*</span></label>
+              <div class="dropdown">
+                <button class="form-select text-start w-100 modern-dropdown-btn" type="button" data-bs-toggle="dropdown"
+                  data-bs-auto-close="outside">
+                  {{ getSelectedName('status') }}
+                </button>
+
+                <ul class="dropdown-menu w-100 modern-dropdown-menu shadow-lg">
+                  <li class="px-3 py-2 sticky-top bg-white border-bottom">
+                    <div class="input-group input-group-sm">
+                      <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-search"></i></span>
+                      <input type="text" class="form-control border-start-0 ps-0 shadow-none"
+                        placeholder="Search status..." (input)="filterItems('status', $event)">
+                    </div>
+                  </li>
+
+                  <div class="options-container">
+                    <li *ngFor="let status of filteredStatuses">
+                      <a class="dropdown-item" (click)="selectItem('status', status.id)">
+                        {{ status.name }}
+                      </a>
+                    </li>
+                    <li *ngIf="filteredStatuses.length === 0" class="text-center py-3 text-muted small">
+                      No results found.
+                    </li>
+                  </div>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-md-12">
+              <label for="customerName" class="form-label">Customer Name<span class="required-dot">*</span></label>
+              <input type="text" class="form-control" id="customerName" name="customerName"
+                [(ngModel)]="enquiryObj.customerName" required placeholder="John Doe">
+              <div class="invalid-feedback">Enter the customer name.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="email" class="form-label">Email Address<span class="required-dot">*</span></label>
+              <input type="email" class="form-control" id="email" name="email" [(ngModel)]="enquiryObj.email" required
+                placeholder="name@company.com">
+              <div class="invalid-feedback">Valid email is required.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="phoneNumber" class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" id="phoneNumber" name="phoneNumber"
+                [(ngModel)]="enquiryObj.phoneNumber" placeholder="(00) 00000-0000">
+            </div>
+
+            <div class="col-md-12">
+              <label for="message" class="form-label">Message<span class="required-dot">*</span></label>
+              <textarea class="form-control" id="message" name="message" [(ngModel)]="enquiryObj.message" rows="4"
+                required placeholder="How can we help?"></textarea>
+              <div class="invalid-feedback">Message cannot be empty.</div>
+            </div>
+
+            <div class="col-md-12">
+              <label for="resolution" class="form-label">Resolution Notes</label>
+              <textarea class="form-control" id="resolution" name="resolution" [(ngModel)]="enquiryObj.resolution"
+                rows="2" placeholder="Internal notes..."></textarea>
+            </div>
+
+            <div class="col-md-12 d-grid mt-4">
+              <button type="submit" class="btn btn-submit shadow-sm">
+                <i class="bi bi-check-circle-fill"></i> Save Enquiry Record
+              </button>
+            </div>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
