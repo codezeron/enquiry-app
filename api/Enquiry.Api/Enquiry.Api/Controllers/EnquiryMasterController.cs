@@ -1,4 +1,5 @@
 ﻿using Enquiry.Api.Model;
+using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -6,6 +7,7 @@ namespace Enquiry.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [EnableCors("allowCors")]
     public class EnquiryMasterController : ControllerBase
     {
         private readonly EnquiryDbContext _context;

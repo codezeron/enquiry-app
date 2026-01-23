@@ -15,7 +15,7 @@
               <label class="form-label">Enquiry Type <span class="required-dot">*</span></label>
               <div class="dropdown">
                 <button class="form-select text-start w-100 modern-dropdown-btn" type="button" data-bs-toggle="dropdown"
-                  data-bs-auto-close="outside">
+                  data-bs-auto-close="true">
                   {{ getSelectedName('type') }}
                 </button>
 
@@ -24,14 +24,14 @@
                     <div class="input-group input-group-sm">
                       <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-search"></i></span>
                       <input type="text" class="form-control border-start-0 ps-0 shadow-none"
-                        placeholder="Search options..." (input)="filterItems('type', $event)">
+                        placeholder="Search options..." (input)="onSearch($event, 'type')">
                     </div>
                   </li>
 
                   <div class="options-container">
                     <li *ngFor="let type of filteredTypes">
-                      <a class="dropdown-item" (click)="selectItem('type', type.id)">
-                        {{ type.name }}
+                      <a class="dropdown-item" (click)="enquiryObj.enquiryTypeId = type.typeId">
+                        {{ type.typeName }}
                       </a>
                     </li>
                     <li *ngIf="filteredTypes.length === 0" class="text-center py-3 text-muted small">
@@ -46,7 +46,7 @@
               <label class="form-label">Current Status <span class="required-dot">*</span></label>
               <div class="dropdown">
                 <button class="form-select text-start w-100 modern-dropdown-btn" type="button" data-bs-toggle="dropdown"
-                  data-bs-auto-close="outside">
+                  data-bs-auto-close="true">
                   {{ getSelectedName('status') }}
                 </button>
 
@@ -55,17 +55,17 @@
                     <div class="input-group input-group-sm">
                       <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-search"></i></span>
                       <input type="text" class="form-control border-start-0 ps-0 shadow-none"
-                        placeholder="Search status..." (input)="filterItems('status', $event)">
+                        placeholder="Search status..." (input)="onSearch($event, 'status')">
                     </div>
                   </li>
 
                   <div class="options-container">
-                    <li *ngFor="let status of filteredStatuses">
-                      <a class="dropdown-item" (click)="selectItem('status', status.id)">
-                        {{ status.name }}
+                    <li *ngFor="let status of filteredStatus">
+                      <a class="dropdown-item" (click)="enquiryObj.enquiryStatusId = status.statusId">
+                        {{ status.status }}
                       </a>
                     </li>
-                    <li *ngIf="filteredStatuses.length === 0" class="text-center py-3 text-muted small">
+                    <li *ngIf="filteredStatus.length === 0" class="text-center py-3 text-muted small">
                       No results found.
                     </li>
                   </div>
@@ -107,7 +107,7 @@
             </div>
 
             <div class="col-md-12 d-grid mt-4">
-              <button type="submit" class="btn btn-submit shadow-sm">
+              <button type="submit" class="btn btn-submit shadow-sm" (onclick)="onSubmit(enquiryObj)">
                 <i class="bi bi-check-circle-fill"></i> Save Enquiry Record
               </button>
             </div>

@@ -145,3 +145,4 @@ C:\Users\Acer\Documents\GitHub\enquiry-app\api\Enquiry.Api\Enquiry.Api\obj\Debug
 C:\Users\Acer\Documents\GitHub\enquiry-app\api\Enquiry.Api\Enquiry.Api\obj\Debug\net8.0\Enquiry.Api.pdb
 C:\Users\Acer\Documents\GitHub\enquiry-app\api\Enquiry.Api\Enquiry.Api\obj\Debug\net8.0\Enquiry.Api.genruntimeconfig.cache
 C:\Users\Acer\Documents\GitHub\enquiry-app\api\Enquiry.Api\Enquiry.Api\obj\Debug\net8.0\ref\Enquiry.Api.dll
+C:\Users\Acer\Documents\GitHub\enquiry-app\api\Enquiry.Api\Enquiry.Api\obj\Debug\net8.0\Enquiry.Api.sourcelink.json
