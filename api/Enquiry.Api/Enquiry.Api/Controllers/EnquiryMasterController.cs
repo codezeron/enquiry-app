@@ -41,10 +41,15 @@ namespace Enquiry.Api.Controllers
         [HttpPost("CreateNewEnquiry")]
         public EnquiryModel AddNewEnquiry(EnquiryModel obj)
         {
-            obj.createdAt = DateTime.Now;
-            _context.EnquiryModel.Add(obj);
-            _context.SaveChanges();
-            return obj;
+            try
+            {
+                obj.createdAt = DateTime.Now;
+                _context.EnquiryModel.Add(obj);
+                _context.SaveChanges();
+                return obj;
+            }catch (Exception e) {
+                throw e;
+            }
         }
 
         [HttpPut("UpdateEnquiry")]

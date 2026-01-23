@@ -14,7 +14,7 @@ import { Observable } from 'rxjs';
 export class NewEnquiryComponent implements OnInit {
   masterServices = inject(MasterService);
 
-  enquiryObj = {
+  newEnquiryObj = {
     enquiryId: 0,
     enquiryTypeId: 0,
     enquiryStatusId: 0,
@@ -67,22 +67,21 @@ export class NewEnquiryComponent implements OnInit {
 
   getSelectedName(listType: 'type' | 'status'): string {
     if (listType === 'type') {
-      const selected = this.allTypes.find(t => t.typeId === this.enquiryObj.enquiryTypeId);
+      const selected = this.allTypes.find(t => t.typeId === this.newEnquiryObj.enquiryTypeId);
       return selected ? selected.typeName : 'Select type...';
     } else {
-      const selected = this.allStatus.find(s => s.statusId === this.enquiryObj.enquiryStatusId);
+      const selected = this.allStatus.find(s => s.statusId === this.newEnquiryObj.enquiryStatusId);
       return selected ? selected.status : 'Select status...';
     }
   }
 
-  onSubmit(form: any) {
-    if (form.valid) {
-      console.log(this.enquiryObj);
+  onSubmit() {
+    console.log(this.newEnquiryObj);
 
-      // this.masterServices.createEnquiry(this.enquiryObj).subscribe({
-      //   next: (res) => alert('Saved successfully!'),
-      //   error: (err) => console.error(err)
-      // });
-    }
+    this.masterServices.createEnquiry(this.newEnquiryObj).subscribe({
+      next: (res) => alert('Saved successfully!'),
+      error: (err) => console.error(err)
+    });
   }
+
 }

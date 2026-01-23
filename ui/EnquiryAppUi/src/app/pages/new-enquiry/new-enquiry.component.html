@@ -8,7 +8,7 @@
           <p class="text-muted">Fields marked with <span class="required-dot">*</span> are required.</p>
         </div>
 
-        <form action="/Enquiry/Create" method="post" class="needs-validation" novalidate>
+        <form class="needs-validation" (ngSubmit)="onSubmit()" validate>
           <div class="row g-4">
 
             <div class="col-md-6">
@@ -30,7 +30,7 @@
 
                   <div class="options-container">
                     <li *ngFor="let type of filteredTypes">
-                      <a class="dropdown-item" (click)="enquiryObj.enquiryTypeId = type.typeId">
+                      <a class="dropdown-item" (click)="newEnquiryObj.enquiryTypeId = type.typeId">
                         {{ type.typeName }}
                       </a>
                     </li>
@@ -61,7 +61,7 @@
 
                   <div class="options-container">
                     <li *ngFor="let status of filteredStatus">
-                      <a class="dropdown-item" (click)="enquiryObj.enquiryStatusId = status.statusId">
+                      <a class="dropdown-item" (click)="newEnquiryObj.enquiryStatusId = status.statusId">
                         {{ status.status }}
                       </a>
                     </li>
@@ -76,38 +76,38 @@
             <div class="col-md-12">
               <label for="customerName" class="form-label">Customer Name<span class="required-dot">*</span></label>
               <input type="text" class="form-control" id="customerName" name="customerName"
-                [(ngModel)]="enquiryObj.customerName" required placeholder="John Doe">
+                [(ngModel)]="newEnquiryObj.customerName" required placeholder="John Doe">
               <div class="invalid-feedback">Enter the customer name.</div>
             </div>
 
             <div class="col-md-6">
               <label for="email" class="form-label">Email Address<span class="required-dot">*</span></label>
-              <input type="email" class="form-control" id="email" name="email" [(ngModel)]="enquiryObj.email" required
-                placeholder="name@company.com">
+              <input type="email" class="form-control" id="email" name="email" [(ngModel)]="newEnquiryObj.email"
+                required placeholder="name@company.com">
               <div class="invalid-feedback">Valid email is required.</div>
             </div>
 
             <div class="col-md-6">
               <label for="phoneNumber" class="form-label">Phone Number</label>
               <input type="tel" class="form-control" id="phoneNumber" name="phoneNumber"
-                [(ngModel)]="enquiryObj.phoneNumber" placeholder="(00) 00000-0000">
+                [(ngModel)]="newEnquiryObj.phoneNumber" placeholder="(00) 00000-0000">
             </div>
 
             <div class="col-md-12">
               <label for="message" class="form-label">Message<span class="required-dot">*</span></label>
-              <textarea class="form-control" id="message" name="message" [(ngModel)]="enquiryObj.message" rows="4"
+              <textarea class="form-control" id="message" name="message" [(ngModel)]="newEnquiryObj.message" rows="4"
                 required placeholder="How can we help?"></textarea>
               <div class="invalid-feedback">Message cannot be empty.</div>
             </div>
 
             <div class="col-md-12">
               <label for="resolution" class="form-label">Resolution Notes</label>
-              <textarea class="form-control" id="resolution" name="resolution" [(ngModel)]="enquiryObj.resolution"
+              <textarea class="form-control" id="resolution" name="resolution" [(ngModel)]="newEnquiryObj.resolution"
                 rows="2" placeholder="Internal notes..."></textarea>
             </div>
 
             <div class="col-md-12 d-grid mt-4">
-              <button type="submit" class="btn btn-submit shadow-sm" (onclick)="onSubmit(enquiryObj)">
+              <button type="submit" class="btn btn-submit shadow-sm">
                 <i class="bi bi-check-circle-fill"></i> Save Enquiry Record
               </button>
             </div>
